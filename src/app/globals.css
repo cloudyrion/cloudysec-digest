@@ -1,0 +1,425 @@
+@import "tailwindcss";
+
+/* ── Theme Variables ──────────────────────────────────────────────── */
+
+:root {
+  /* Fixed accent colors (same in both themes) */
+  --color-green: #3EB489;
+  --color-green-dim: #2a7d60;
+  --color-gold: #C9A84C;
+  --color-red: #cc4444;
+
+  /* Dark theme (default) — ink on warm dark paper, lifted away from black */
+  --color-navy: #1a2330;
+  --color-teal: #243443;
+  --color-bg: #161e29;
+  --color-card: #1d2734;
+  --color-text: #dee3ea;
+  --color-muted: #7c8896;
+  --color-border: #283341;
+
+  /* Paper variant for footer + masthead band — slightly recessed below page */
+  --color-paper: #11181f;
+  --color-paper-edge: #313d4c;
+
+  /* Strong-contrast text for editorial headlines */
+  --color-text-strong: #f6f2e8;
+  --color-rule-strong: #34404f;
+  --color-rule-faint: #232d3a;
+
+  /* Editorial accent for kickers ("ink red") */
+  --color-ink-red: #b85252;
+
+  /* Per-category accent hues (used by ArticleCard left border, kicker, pill) */
+  --cat-vulnerabilities: #ff6b6b;
+  --cat-threat-intel: #ff7a9a;
+  --cat-security: #80c0ff;
+  --cat-regulatory: #9aa0ff;
+  --cat-compliance: #9090e0;
+  --cat-cloud: #80e0a0;
+  --cat-research: #d080d0;
+  --cat-ai-security: #c080ff;
+  --cat-devsecops: #60d0b0;
+  --cat-ot-iot: #e0a060;
+  --cat-tools: #e0c060;
+  --cat-fun: #80e0e0;
+  --cat-other: #95a5b3;
+  --cat-fallback: #6b8299;
+
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-hover-border: rgba(255, 255, 255, 0.12);
+  --glass-subtle: rgba(255, 255, 255, 0.02);
+
+  --glow: rgba(62, 180, 137, 0.15);
+  --glow-strong: rgba(62, 180, 137, 0.3);
+  --glow-focus: rgba(62, 180, 137, 0.1);
+  --glow-drop: rgba(62, 180, 137, 0.4);
+
+  --overlay-bg: rgba(0, 0, 0, 0.6);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.08);
+  --scrollbar-hover: rgba(255, 255, 255, 0.15);
+  --selection-bg: rgba(62, 180, 137, 0.3);
+
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+[data-theme="light"] {
+  --color-navy: #f3efe5;
+  --color-teal: #e8e3d6;
+  /* Cream paper, not stark white — broadsheet stock */
+  --color-bg: #f5f0e3;
+  --color-card: #fbf7eb;
+  --color-text: #1a1814;
+  --color-muted: #6a635a;
+  --color-border: #d8d1bf;
+
+  --color-paper: #ece6d4;
+  --color-paper-edge: #c8bfa9;
+  --color-text-strong: #0c0b09;
+  --color-rule-strong: #3a3429;
+  --color-rule-faint: #ddd6c4;
+
+  --color-ink-red: #8a2e2e;
+
+  --cat-vulnerabilities: #a83434;
+  --cat-threat-intel: #b03c5a;
+  --cat-security: #2c5d8a;
+  --cat-regulatory: #3d4396;
+  --cat-compliance: #4a4a8a;
+  --cat-cloud: #2a7d50;
+  --cat-research: #7a3a7a;
+  --cat-ai-security: #5a3a8a;
+  --cat-devsecops: #2a7d60;
+  --cat-ot-iot: #9a5528;
+  --cat-tools: #8a6d2f;
+  --cat-fun: #2a7080;
+  --cat-other: #4a5560;
+  --cat-fallback: #5a6470;
+
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-hover-border: rgba(0, 0, 0, 0.15);
+  --glass-subtle: rgba(0, 0, 0, 0.02);
+
+  --glow: rgba(62, 180, 137, 0.1);
+  --glow-strong: rgba(62, 180, 137, 0.2);
+  --glow-focus: rgba(62, 180, 137, 0.08);
+  --glow-drop: rgba(62, 180, 137, 0.25);
+
+  --overlay-bg: rgba(0, 0, 0, 0.3);
+  --scrollbar-thumb: rgba(0, 0, 0, 0.1);
+  --scrollbar-hover: rgba(0, 0, 0, 0.2);
+  --selection-bg: rgba(62, 180, 137, 0.2);
+}
+
+/* ── Tailwind Theme Tokens (static only) ──────────────────────────── */
+
+@theme inline {
+  --color-green: #3EB489;
+  --color-green-dim: #2a7d60;
+  --color-gold: #C9A84C;
+  --color-red: #cc4444;
+  /* Editorial type stack */
+  --font-display: var(--font-display), Georgia, "Times New Roman", serif;
+  --font-serif: var(--font-serif), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-sans), "Helvetica Neue", system-ui, sans-serif;
+  --font-mono: var(--font-mono), "SF Mono", Menlo, monospace;
+
+  --animate-fade-in: fadeIn 0.4s ease-out;
+  --animate-slide-up: slideUp 0.3s ease-out;
+  --animate-shimmer: shimmer 1.5s ease-in-out infinite;
+  --animate-glow-pulse: glow-pulse 2s ease-in-out infinite;
+  --animate-bar-fill: barFill 0.6s ease-out forwards;
+}
+
+/* ── Animations ───────────────────────────────────────────────────── */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 8px var(--glow); }
+  50% { box-shadow: 0 0 20px var(--glow-strong); }
+}
+@keyframes barFill {
+  from { width: 0%; }
+}
+
+/* ── Base ─────────────────────────────────────────────────────────── */
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ── Theme-aware utility classes ──────────────────────────────────── */
+/* These replace Tailwind color classes for theme-switchable values   */
+
+.bg-themed        { background-color: var(--color-bg); }
+.bg-navy-themed   { background-color: var(--color-navy); }
+.bg-card-themed   { background-color: var(--color-card); }
+.bg-teal-themed   { background-color: var(--color-teal); }
+.text-themed      { color: var(--color-text); }
+.text-muted-themed { color: var(--color-muted); }
+.border-themed    { border-color: var(--color-border); }
+.border-teal-themed { border-color: var(--color-teal); }
+
+/* ── Glass Utilities ──────────────────────────────────────────────── */
+
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 8px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+[data-theme="light"] .glass {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.glass-hover {
+  transition: transform 100ms ease, box-shadow 100ms ease, border-color 200ms ease;
+}
+
+.glass-hover:hover {
+  border-color: var(--glass-hover-border);
+  transform: translateY(-2px);
+}
+
+[data-theme="light"] .glass-hover:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  border-color: color-mix(in srgb, var(--color-green) 30%, var(--color-border));
+}
+
+.glow-green {
+  box-shadow: 0 0 15px var(--glow);
+}
+
+.glow-green-strong {
+  box-shadow: 0 0 25px var(--glow-strong);
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-hover); }
+
+/* ── Selection ────────────────────────────────────────────────────── */
+
+::selection {
+  background: var(--selection-bg);
+  color: inherit;
+}
+
+/* ── Hero band texture overlay ────────────────────────────────────── */
+
+.hero-band-texture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent 0 8px,
+    rgba(255, 255, 255, 0.06) 8px 9px
+  );
+  pointer-events: none;
+}
+
+[data-theme="light"] .hero-band-texture::after {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent 0 8px,
+    rgba(0, 0, 0, 0.05) 8px 9px
+  );
+}
+
+/* ── Editorial typography ─────────────────────────────────────────── */
+
+/* Small caps — used for kickers, metadata, byline rules, navigation */
+.smallcaps {
+  font-family: var(--font-sans);
+  font-feature-settings: "smcp" 1, "c2sc" 1;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Tighter version for nav and inline labels */
+.smallcaps-tight {
+  font-family: var(--font-sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  font-size: 0.7rem;
+}
+
+/* Editorial display headlines — Fraunces with optical sizing for size */
+.display-xl {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.5rem, 5.2vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.022em;
+  font-variation-settings: "opsz" 144, "SOFT" 30, "WONK" 0;
+  font-feature-settings: "kern" 1, "liga" 1, "dlig" 1;
+}
+.display-lg {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.018em;
+  font-variation-settings: "opsz" 96;
+}
+.display-md {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+  font-variation-settings: "opsz" 48;
+}
+.display-sm {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.0625rem;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  font-variation-settings: "opsz" 24;
+}
+
+/* Body running text — Source Serif at comfortable measure */
+.body-serif {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  letter-spacing: 0;
+  font-feature-settings: "kern" 1, "liga" 1, "onum" 1;
+}
+.body-serif-lead {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+  font-weight: 400;
+}
+
+/* Drop cap — applied via class on first paragraph */
+.dropcap::first-letter {
+  font-family: var(--font-display);
+  font-weight: 700;
+  float: left;
+  font-size: 4.6em;
+  line-height: 0.86;
+  margin: 0.06em 0.06em 0 -0.04em;
+  color: var(--color-text-strong);
+  font-variation-settings: "opsz" 144, "SOFT" 30;
+}
+[data-theme="light"] .dropcap::first-letter {
+  color: var(--color-text-strong);
+}
+
+/* Hairline rules in the publication */
+.rule        { border-top: 1px solid var(--color-rule-faint); }
+.rule-strong { border-top: 1px solid var(--color-rule-strong); }
+.rule-double {
+  border-top: 1px solid var(--color-rule-strong);
+  box-shadow: 0 3px 0 -2px var(--color-rule-strong);
+}
+.rule-bottom        { border-bottom: 1px solid var(--color-rule-faint); }
+.rule-bottom-strong { border-bottom: 1px solid var(--color-rule-strong); }
+.rule-vertical      { border-left: 1px solid var(--color-rule-faint); }
+
+/* Tabular figures — for issue numbers, counts, dates */
+.tnum {
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+/* Mono inline — CVE codes, CVSS scores */
+.code-inline {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+
+/* Ornament — three centred dots used between sections */
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--color-muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+}
+.ornament::before, .ornament::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--color-rule-faint);
+}
+
+/* Leader dots — used in TOC-style lists between title and meta */
+.leaders {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  width: 100%;
+}
+.leaders > .leaders-fill {
+  flex: 1;
+  border-bottom: 1px dotted var(--color-rule-faint);
+  transform: translateY(-0.25em);
+  margin: 0 0.25rem;
+}
+
+/* Paper grain — both themes get the texture, inverted by palette */
+body {
+  font-family: var(--font-sans);
+  /* Default (dark): warm light dots on the dark paper */
+  background-image:
+    radial-gradient(rgba(245, 240, 227, 0.022) 1px, transparent 1px),
+    radial-gradient(rgba(245, 240, 227, 0.013) 1px, transparent 1px);
+  background-size: 3px 3px, 7px 7px;
+  background-position: 0 0, 1px 2px;
+}
+
+[data-theme="light"] body {
+  /* Light: warm dark dots on cream paper */
+  background-image:
+    radial-gradient(rgba(60, 50, 35, 0.045) 1px, transparent 1px),
+    radial-gradient(rgba(60, 50, 35, 0.025) 1px, transparent 1px);
+  background-size: 3px 3px, 7px 7px;
+  background-position: 0 0, 1px 2px;
+}
+
+/* Selection in editorial style */
+::selection {
+  background: var(--color-ink-red);
+  color: #fff;
+}
+[data-theme="light"] ::selection {
+  background: #2c1f0e;
+  color: #f5f0e3;
+}
